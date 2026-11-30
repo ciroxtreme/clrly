@@ -1,0 +1,21 @@
+name: Sync Session to Artifact
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Export session
+        env:
+          CLAUDE_COOKIES_JSON: ${{ secrets.CLAUDE_COOKIES_JSON }}
+        run: |
+          mkdir -p session_out
+          printf '%s' "$CLAUDE_COOKIES_JSON" > session_out/claude_session.json
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-session
+          path: session_out/claude_session.json
+          retention-days: 1
